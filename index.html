@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Match de Retrouvailles - Tsiapé</title>
+<style>
+body{margin:0;background:#101827;color:white;font-family:Arial;text-align:center;padding:18px}
+h1{color:#f5c542;font-size:25px}
+.date{color:#ddd;margin-bottom:25px}
+.teams{display:flex;gap:10px;justify-content:center}
+.team{flex:1;padding:20px 5px;border-radius:12px;background:#24344d}
+.white{border-top:6px solid white}
+.blue{border-top:6px solid #168cff}
+.score{font-size:55px;font-weight:bold;margin:15px}
+.timer{font-size:38px;margin:25px;color:#f5c542}
+button{padding:12px;margin:5px;border:0;border-radius:8px;font-size:16px;font-weight:bold}
+.admin{margin-top:35px;background:#24344d;padding:18px;border-radius:12px}
+input{padding:12px;margin:6px;width:85%;border-radius:6px;border:0}
+.hidden{display:none}
+</style>
+</head>
+<body>
+
+<h1>MATCH DE RETROUVAILLES</h1>
+<div class="date">TSIAPÉ · 1er janvier 2027 · Début prévu : 06h30</div>
+
+<div class="teams">
+ <div class="team white">
+  <h3>JEUNES LEADERS FC</h3>
+  <p>Maillots blancs</p>
+  <div class="score" id="score1">0</div>
+ </div>
+ <div class="team blue">
+  <h3>JEUNES VAILLANTS FC</h3>
+  <p>Maillots bleus</p>
+  <div class="score" id="score2">0</div>
+ </div>
+</div>
+
+<div class="timer" id="timer">00:00</div>
+<p id="status">En attente du coup d'envoi</p>
+<p id="connection">Connexion en cours...</p>
+
+<div class="admin">
+ <h2>Espace administrateur</h2>
+ <div id="login">
+  <input id="email" type="email" placeholder="Adresse e-mail">
+  <input id="password" type="password" placeholder="Mot de passe">
+  <br>
+  <button onclick="login()">Se connecter</button>
+ </div>
+
+ <div id="controls" class="hidden">
+  <p>Gestion du score</p>
+  <button onclick="goal(1)">+ But équipe blanche</button>
+  <button onclick="goal(2)">+ But équipe bleue</button>
+  <br>
+  <button onclick="minus(1)">-1 blanc</button>
+  <button onclick="minus(2)">-1 bleu</button>
+  <hr>
+  <button onclick="startTimer()">Démarrer / Reprendre</button>
+  <button onclick="pauseTimer()">Pause</button>
+  <button onclick="finish()">Terminer le match</button>
+  <br>
+  <button onclick="logout()">Déconnexion</button>
+ </div>
+</div>
+
+<script type="module">
+import {initializeApp} from
+"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {getAuth,signInWithEmailAndPassword,onAuthStateChanged,signOut}
+from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {getFirestore,doc,setDoc,onSnapshot,updateDoc}
+from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const firebaseConfig = {
+ apiKey: "AIzaSyAnknvfGJJp-bogBAPdZNxQLPxL-Letn4w",
+ authDomain: "match-de-retrouvailles.firebaseapp.com",
+ projectId: "match-de-retrouvailles",
+ storageBucket: "match-de-retrouvailles.firebasestorage.app",
+ messagingSenderId: "907610455637",
+ appId: "1:907610455637:web:54d751e2bec38dd2aa1edc"
+};
+
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app);
+const db=getFirestore(app);
+const ref=doc(db,"match","score");
+
+let admin=false;
+let data={score1:0,score2:0,elapsedSeconds:0,running:false,startedAt:null,finished:false};
+
+window.login=async()=>{
+ try{
+  await signInWithEmailAndPassword(auth,
+   document.getElementById("email").value,
+   document.getElementById("password").value);
+ }catch(e){alert("Connexion impossible. Vérifie ton adresse et ton mot de passe.");}
+};
+
+window.logout=()=>signOut(auth);
+
+onAuthStateChanged(auth,async user=>{
+ admin=!!user && user.uid==="TpvMsUBMuYRvzQWevNjcXxC0r332";
+ document.getElementById("login").classList.toggle("hidden",admin);
+ document.getElementById("controls").classList.toggle("hidden",!admin);
+ if(admin){
+  await setDoc(ref,{
+   equipe1:"JEUNES LEADERS FC",
+   equipe2:"JEUNES VAILLANTS FC",
+   score1:0,score2:0,
+   elapsedSeconds:0,running:false,startedAt:null,finished:false
+  },{merge:true});
+ }
+});
+
+onSnapshot(ref,snap=>{
+ if(snap.exists()){
+  data={...data,...snap.data()};
+  document.getElementById("score1").textContent=data.score1||0;
+  document.getElementById("score2").textContent=data.score2||0;
+  document.getElementById("status").textContent=
+   data.finished?"MATCH TERMINÉ":data.running?"Match en cours":"En attente du coup d'envoi";
+  document.getElementById("connection").textContent="Score en direct";
+ }
+},error=>{
+ document.getElementById("connection").textContent="Connexion à la base de données impossible";
+});
+
+window.goal=async n=>{
+ if(!admin)return;
+ await updateDoc(ref,{["score"+n]:(data["score"+n]||0)+1});
+};
+window.minus=async n=>{
+ if(!admin)return;
+ await updateDoc(ref,{["score"+n]:Math.max(0,(data["score"+n]||0)-1)});
+};
+window.startTimer=async()=>{
+ if(!admin)return;
+ await updateDoc(ref,{running:true,startedAt:Date.now(),finished:false});
+};
+window.pauseTimer=async()=>{
+ if(!admin || !data.running)return;
+ const elapsed=(data.elapsedSeconds||0)+
+ Math.floor((Date.now()-data.startedAt)/1000);
+ await updateDoc(ref,{running:false,elapsedSeconds:elapsed,startedAt:null});
+};
+window.finish=async()=>{
+ if(!admin)return;
+ let elapsed=data.elapsedSeconds||0;
+ if(data.running)elapsed+=Math.floor((Date.now()-data.startedAt)/1000);
+ await updateDoc(ref,{running:false,elapsedSeconds:elapsed,startedAt:null,finished:true});
+};
+
+function displayTimer(){
+ let seconds=data.elapsedSeconds||0;
+ if(data.running && data.startedAt)seconds+=Math.floor((Date.now()-data.startedAt)/1000);
+ let m=String(Math.floor(seconds/60)).padStart(2,"0");
+ let s=String(seconds%60).padStart(2,"0");
+ document.getElementById("timer").textContent=m+":"+s;
+}
+setInterval(displayTimer,1000);
+</script>
+</body>
+</html>
