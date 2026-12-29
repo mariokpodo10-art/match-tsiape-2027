@@ -3,125 +3,143 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Match de Retrouvailles - Tsiapé</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#101827;color:white;font-family:Arial,sans-serif}
-header{text-align:center;padding:20px 10px;background:#17243a}
-h1{font-size:22px;margin:5px}
-h2{font-size:18px}
-small{color:#b9c6d8}
-.container{max-width:850px;margin:auto;padding:12px}
-.card{background:#1c2b42;border-radius:13px;padding:15px;margin:12px 0}
-.pitch{background:#247b43;border:3px solid white;border-radius:12px;padding:12px;margin-top:15px}
-.field{border:2px solid white;border-radius:8px;padding:10px;text-align:center}
-.players{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:12px 0}
-.player{background:#ffffff22;border-radius:7px;padding:8px 2px;text-align:center;font-size:12px}
-.player b{display:block;font-size:17px}
-.score{display:flex;justify-content:space-around;align-items:center;text-align:center;gap:8px}
-.team{flex:1}
+body{margin:0;background:#101827;color:#fff;font-family:Arial,sans-serif}
+header{text-align:center;background:#17243a;padding:20px 10px}
+header h1{font-size:22px;margin:5px}
+header p{margin:7px;color:#cbd5e1}
+main{max-width:850px;margin:auto;padding:12px}
+.card{background:#1c2b42;padding:15px;border-radius:13px;margin:12px 0}
+h2{font-size:19px}
+h3{font-size:16px}
+.score{display:flex;align-items:center;text-align:center;gap:8px}
+.team{flex:1;min-width:0}
 .team h2{font-size:15px}
-.number{font-size:42px;font-weight:bold}
-.timer{font-size:30px;text-align:center;font-weight:bold;margin:12px}
-button{border:0;border-radius:8px;padding:11px 13px;margin:4px;background:#e8b72e;color:#17243a;font-weight:bold}
+.score-number{font-size:43px;font-weight:bold}
+.white-text{color:#fff}
+.blue-text{color:#58aaff}
+.clock{text-align:center;font-size:35px;font-weight:bold;margin:12px}
+.status{text-align:center;color:#cbd5e1}
+button{border:0;border-radius:8px;padding:11px 13px;margin:4px;background:#edbd35;color:#17243a;font-weight:bold}
 input,select{width:100%;padding:10px;margin:5px 0;border-radius:7px;border:1px solid #9ba9ba}
-label{font-size:13px;color:#d6e1ef}
+label{font-size:13px;color:#cbd5e1}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.white{color:white}.blue{color:#55aaff}
+.pitch{position:relative;background:#247b43;border:3px solid white;border-radius:10px;padding:12px;min-height:300px;overflow:hidden}
+.pitch:before{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:2px solid #ffffffaa}
+.pitch:after{content:"";position:absolute;width:85px;height:85px;border:2px solid #ffffffaa;border-radius:50%;left:50%;top:50%;transform:translate(-50%,-50%)}
+.goal{position:absolute;top:50%;width:13px;height:76px;border:3px solid white;background:#ffffff55;transform:translateY(-50%);z-index:2}
+.goal.left{left:-3px}
+.goal.right{right:-3px}
+.pitch-grid{position:relative;z-index:3;display:grid;grid-template-columns:1fr 1fr;gap:15px;min-height:265px}
+.side{display:flex;flex-direction:column;justify-content:space-around;align-items:center;gap:12px}
+.player{width:100%;max-width:125px;text-align:center;font-size:11px;font-weight:bold}
+.shirt{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 4px;font-size:14px;font-weight:bold;border:2px solid #fff}
+.shirt.white{background:white;color:#152238}
+.shirt.blue{background:#1674df;color:white}
+.lineup{margin-top:15px;padding-top:10px;border-top:1px solid #526078}
+.sub-player{padding:7px;border-bottom:1px solid #40516a;font-size:13px}
+.coach{margin-top:12px;padding:10px;background:#263b58;border-radius:8px}
+table{width:100%;border-collapse:collapse;font-size:12px}
+td,th{padding:7px 4px;border-bottom:1px solid #40516a;text-align:center}
+td:first-child,th:first-child{text-align:left}
+.event{padding:8px;border-bottom:1px solid #40516a;font-size:13px}
 .hidden{display:none}
-table{width:100%;border-collapse:collapse;font-size:13px}
-td,th{padding:8px;border-bottom:1px solid #40516a;text-align:left}
-.event{padding:7px;border-bottom:1px solid #40516a}
-footer{text-align:center;color:#aab7c8;padding:20px;font-size:12px}
+.muted{color:#b9c6d8;font-size:12px}
+footer{text-align:center;padding:20px;color:#9eafc5;font-size:12px}
 </style>
 </head>
 <body>
 <header>
 <h1>⚽ MATCH DE RETROUVAILLES</h1>
 <h2>TSIAPÉ · 1er JANVIER 2027</h2>
-<div>TERRAIN DE PETITS POTEAUX DE TSIAPÉ</div>
-<small>Début prévu : 06h30 · Match 4 contre 4</small>
+<p>TERRAIN DE PETITS POTEAUX DE TSIAPÉ</p>
+<p>Début prévu : 06h30 · Match 4 contre 4</p>
 </header>
 
-<div class="container">
-<div class="card">
+<main>
+<section class="card">
 <div class="score">
 <div class="team">
-<h2 class="white" id="name0">LES JEUNES</h2>
-<small>Maillots blancs</small>
-<div class="number" id="score0">0</div>
+<h2 id="teamName0">JEUNES LEADERS FC</h2>
+<div class="muted">Maillots blancs</div>
+<div class="score-number" id="score0">0</div>
 </div>
-<div style="font-size:25px">VS</div>
+<strong>VS</strong>
 <div class="team">
-<h2 class="blue" id="name1">LES VÉTÉRANS</h2>
-<small>Maillots bleus</small>
-<div class="number" id="score1">0</div>
+<h2 id="teamName1">JEUNES VAILLANTS FC</h2>
+<div class="muted">Maillots bleus</div>
+<div class="score-number" id="score1">0</div>
 </div>
 </div>
-<div class="timer" id="clock">00:00</div>
-<div style="text-align:center" id="matchStatus">En attente du coup d'envoi</div>
-</div>
+<div class="clock" id="clock">00:00</div>
+<div class="status" id="status">En attente du coup d'envoi</div>
+<div class="status" id="extraDisplay"></div>
+</section>
 
+<section class="card">
+<h2>Terrain de petits poteaux</h2>
+<p class="muted">2 buts seulement · 4 joueurs contre 4</p>
 <div class="pitch">
-<div class="field">
-<strong id="coach0">Coach : à définir</strong>
-<div class="players" id="pitch0"></div>
-<div style="font-size:12px">⚽ TERRAIN DE PETITS POTEAUX ⚽</div>
-<div class="players" id="pitch1"></div>
-<strong id="coach1">Coach : à définir</strong>
+<div class="goal left"></div>
+<div class="goal right"></div>
+<div class="pitch-grid">
+<div class="side" id="pitch0"></div>
+<div class="side" id="pitch1"></div>
 </div>
 </div>
+</section>
 
-<div class="card">
+<section class="card">
 <h2>Compositions des équipes</h2>
-<div id="lineups"></div>
-</div>
+<div id="compositions"></div>
+</section>
 
-<div class="card">
+<section class="card">
 <h2>Statistiques des joueurs</h2>
 <div id="statistics"></div>
-</div>
+</section>
 
-<div class="card">
+<section class="card">
 <h2>Événements du match</h2>
 <div id="events">Aucun événement pour le moment.</div>
-</div>
+</section>
 
-<div class="card">
-<h2>Espace administrateur</h2>
+<section class="card">
+<h2>Administration</h2>
 <div id="loginArea">
-<p>Connexion réservée à l'administrateur.</p>
+<p class="muted">Seul l'administrateur peut modifier le match.</p>
 <input id="email" type="email" placeholder="Adresse e-mail">
 <input id="password" type="password" placeholder="Mot de passe">
 <button onclick="login()">Se connecter</button>
-<div id="loginMessage"></div>
+<div id="loginMessage" class="muted"></div>
 </div>
 
 <div id="adminArea" class="hidden">
-<p>Connecté à l'espace administrateur.</p>
-<button onclick="logout()">Se déconnecter</button>
+<p>Administrateur connecté.</p>
+<button onclick="logout()">Déconnexion</button>
 
-<h3>Modifier les équipes et les joueurs</h3>
+<h3>Modifier les compositions</h3>
 <div id="editTeams"></div>
 <button onclick="saveTeams()">Enregistrer les compositions</button>
 
 <h3>Ajouter un but</h3>
-<label>Équipe</label>
-<select id="goalTeam" onchange="updatePlayerChoices()">
-<option value="0">Équipe 1</option>
-<option value="1">Équipe 2</option>
+<select id="goalTeam" onchange="updateGoalPlayers()">
+<option value="0">JEUNES LEADERS FC</option>
+<option value="1">JEUNES VAILLANTS FC</option>
 </select>
 <label>Buteur</label>
 <select id="scorer"></select>
-<label>Passeur décisif (facultatif)</label>
+<label>Passeur décisif</label>
 <select id="assist"></select>
 <button onclick="addGoal()">Valider le but</button>
 
 <h3>Ajouter un carton</h3>
 <select id="cardTeam" onchange="updateCardPlayers()">
-<option value="0">Équipe 1</option>
-<option value="1">Équipe 2</option>
+<option value="0">JEUNES LEADERS FC</option>
+<option value="1">JEUNES VAILLANTS FC</option>
 </select>
 <select id="cardPlayer"></select>
 <select id="cardType">
@@ -130,10 +148,10 @@ footer{text-align:center;color:#aab7c8;padding:20px;font-size:12px}
 </select>
 <button onclick="addCard()">Valider le carton</button>
 
-<h3>Effectuer un remplacement</h3>
+<h3>Remplacement des joueurs</h3>
 <select id="subTeam" onchange="updateSubPlayers()">
-<option value="0">Équipe 1</option>
-<option value="1">Équipe 2</option>
+<option value="0">JEUNES LEADERS FC</option>
+<option value="1">JEUNES VAILLANTS FC</option>
 </select>
 <label>Joueur qui sort</label>
 <select id="playerOut"></select>
@@ -141,14 +159,17 @@ footer{text-align:center;color:#aab7c8;padding:20px;font-size:12px}
 <select id="playerIn"></select>
 <button onclick="makeSubstitution()">Valider le remplacement</button>
 
-<h3>Chronomètre</h3>
+<h3>Chronomètre et temps additionnel</h3>
+<label>Temps additionnel en minutes</label>
+<input id="extraMinutes" type="number" min="0" max="30" value="0">
+<button onclick="saveExtra()">Enregistrer le temps additionnel</button>
+<br>
 <button onclick="startTimer()">Démarrer / Reprendre</button>
 <button onclick="pauseTimer()">Pause</button>
 <button onclick="finishMatch()">Terminer le match</button>
 </div>
-</div>
-</div>
-
+</section>
+</main>
 <footer>Match de Retrouvailles · Tsiapé 2027</footer>
 
 <script type="module">
@@ -156,139 +177,130 @@ import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase
 import {getFirestore,doc,getDoc,setDoc,onSnapshot} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 import {getAuth,signInWithEmailAndPassword,signOut,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
-const firebaseConfig = {
- apiKey: "AIzaSyAnknvfGJJp-bogBAPdZNxQLPxL-Letn4w",
- authDomain: "match-de-retrouvailles.firebaseapp.com",
- projectId: "match-de-retrouvailles",
- storageBucket: "match-de-retrouvailles.firebasestorage.app",
- messagingSenderId: "907610455637",
- appId: "1:907610455637:web:54d751e2bec38dd2aa1edc"
+const firebaseConfig={
+ apiKey:"AIzaSyAnknvfGJJp-bogBAPdZNxQLPxL-Letn4w",
+ authDomain:"match-de-retrouvailles.firebaseapp.com",
+ projectId:"match-de-retrouvailles",
+ storageBucket:"match-de-retrouvailles.firebasestorage.app",
+ messagingSenderId:"907610455637",
+ appId:"1:907610455637:web:54d751e2bec38dd2aa1edc"
 };
-
 const ADMIN_UID="TpvMsUBMuYRvzQWevNjcXxC0r332";
 const app=initializeApp(firebaseConfig);
 const db=getFirestore(app);
 const auth=getAuth(app);
 const ref=doc(db,"match","score");
 
-function makePlayers(prefix){
- return Array.from({length:7},(_,i)=>({
-  id:prefix+(i+1),name:"",number:String(i+1),
-  starter:i<4,active:i<4,appearances:i<4?1:0
- }));
-}
-function initialData(){
- return {
-  teams:[
-   {name:"LES JEUNES",color:"Blanc",coach:"À définir",players:makePlayers("j")},
-   {name:"LES VÉTÉRANS",color:"Bleu",coach:"À définir",players:makePlayers("v")}
-  ],
-  goals:[],cards:[],substitutions:[],
-  timer:{elapsed:0,startedAt:null,finished:false}
- };
-}
-let data=initialData();
-let isAdmin=false;
-let unsubscribe=null;
-let clockInterval=null;
-
+const defaultData=()=>({
+ teams:[
+  {name:"JEUNES LEADERS FC",color:"white",coach:"À définir",players:Array.from({length:7},(_,i)=>({id:"j"+i,number:String(i+1),name:"",starter:i<4,active:i<4,appearances:i<4?1:0}))},
+  {name:"JEUNES VAILLANTS FC",color:"blue",coach:"À définir",players:Array.from({length:7},(_,i)=>({id:"v"+i,number:String(i+1),name:"",starter:i<4,active:i<4,appearances:i<4?1:0}))}
+ ],
+ goals:[],cards:[],substitutions:[],
+ timer:{elapsed:0,startedAt:null,finished:false,extraMinutes:0}
+});
+let data=defaultData(),isAdmin=false,unsubscribe=null;
 const $=id=>document.getElementById(id);
-const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const players=(team)=>data.teams[team].players;
-const playerName=(team,id)=>players(team).find(p=>p.id===id)?.name||"Joueur";
-const teamGoals=i=>data.goals.filter(g=>g.team===i).length;
+const safe=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const teamPlayers=i=>data.teams[i].players||[];
+const findPlayer=(i,id)=>teamPlayers(i).find(p=>p.id===id);
+const playerName=(i,id)=>findPlayer(i,id)?.name||"Joueur";
+const score=i=>data.goals.filter(g=>g.team===i).length;
 
-async function save(){
- if(!isAdmin)return;
- await setDoc(ref,data);
-}
-function formatTime(ms){
- let sec=Math.floor(ms/1000);
- return String(Math.floor(sec/60)).padStart(2,"0")+":"+String(sec%60).padStart(2,"0");
-}
 function elapsed(){
- let t=data.timer||{elapsed:0};
+ const t=data.timer||{};
  return (t.elapsed||0)+(t.startedAt?Date.now()-t.startedAt:0);
 }
+function clockText(ms){
+ let s=Math.floor(ms/1000);
+ return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");
+}
+async function save(){
+ if(!isAdmin)throw new Error("Accès administrateur requis");
+ await setDoc(ref,data);
+}
 function render(){
- $("name0").textContent=data.teams[0].name;
- $("name1").textContent=data.teams[1].name;
- $("score0").textContent=teamGoals(0);
- $("score1").textContent=teamGoals(1);
- $("coach0").textContent="Coach : "+(data.teams[0].coach||"À définir");
- $("coach1").textContent="Coach : "+(data.teams[1].coach||"À définir");
- $("clock").textContent=formatTime(elapsed());
- $("matchStatus").textContent=data.timer.finished?"Match terminé":data.timer.startedAt?"Match en cours":elapsed()>0?"Match en pause":"En attente du coup d'envoi";
+ $("teamName0").textContent=data.teams[0].name;
+ $("teamName1").textContent=data.teams[1].name;
+ $("score0").textContent=score(0);
+ $("score1").textContent=score(1);
+ $("clock").textContent=clockText(elapsed());
+ $("extraDisplay").textContent=data.timer.extraMinutes?("Temps additionnel : +"+data.timer.extraMinutes+" min"):"";
+ $("status").textContent=data.timer.finished?"Match terminé":data.timer.startedAt?"Match en cours":elapsed()>0?"Match en pause":"En attente du coup d'envoi";
 
  [0,1].forEach(i=>{
-  $("pitch"+i).innerHTML=players(i).filter(p=>p.active).map(p=>
-   `<div class="player"><b>${esc(p.number)}</b>${esc(p.name||"À définir")}</div>`
+  $("pitch"+i).innerHTML=teamPlayers(i).filter(p=>p.active).map(p=>
+   `<div class="player"><div class="shirt ${i===0?"white":"blue"}">${safe(p.number)}</div>${safe(p.name||"À définir")}</div>`
   ).join("");
  });
 
- $("lineups").innerHTML=[0,1].map(i=>{
-  const starters=players(i).filter(p=>p.starter);
-  const subs=players(i).filter(p=>!p.starter);
-  return `<h3>${esc(data.teams[i].name)}</h3>
-  <b>Titulaires</b><p>${starters.map(p=>esc(p.number)+" - "+esc(p.name||"À définir")).join("<br>")}</p>
-  <b>Remplaçants</b><p>${subs.map(p=>esc(p.number)+" - "+esc(p.name||"À définir")).join("<br>")}</p>`;
+ $("compositions").innerHTML=[0,1].map(i=>{
+  let starters=teamPlayers(i).filter(p=>p.starter);
+  let subs=teamPlayers(i).filter(p=>!p.starter);
+  return `<div class="lineup">
+   <h3>${safe(data.teams[i].name)}</h3>
+   <b>4 joueurs titulaires</b>
+   ${starters.map(p=>`<div class="sub-player">${safe(p.number)} - ${safe(p.name||"À définir")}</div>`).join("")}
+   <br><b>Remplaçants</b>
+   ${subs.map(p=>`<div class="sub-player">${safe(p.number)} - ${safe(p.name||"À définir")}</div>`).join("")}
+   <div class="coach"><b>Coach :</b> ${safe(data.teams[i].coach||"À définir")}</div>
+  </div>`;
  }).join("");
 
- $("statistics").innerHTML=[0,1].map(i=>
-  `<h3>${esc(data.teams[i].name)}</h3><table><tr><th>Joueur</th><th>Buts</th><th>Passes</th><th>Jaunes</th><th>Rouges</th><th>Prés.</th></tr>`+
-  players(i).map(p=>{
-   let goals=data.goals.filter(g=>g.scorer===p.id).length;
-   let assists=data.goals.filter(g=>g.assist===p.id).length;
-   let yellow=data.cards.filter(c=>c.player===p.id&&c.team===i&&c.type==="Jaune").length;
-   let red=data.cards.filter(c=>c.player===p.id&&c.team===i&&c.type==="Rouge").length;
-   return `<tr><td>${esc(p.number)} - ${esc(p.name||"À définir")}</td><td>${goals}</td><td>${assists}</td><td>${yellow}</td><td>${red}</td><td>${p.appearances||0}</td></tr>`;
-  }).join("")+"</table>"
- ).join("");
+ $("statistics").innerHTML=[0,1].map(i=>`
+ <h3>${safe(data.teams[i].name)}</h3>
+ <table><tr><th>Joueur</th><th>Buts</th><th>Passes</th><th>🟨</th><th>🟥</th><th>Prés.</th></tr>
+ ${teamPlayers(i).map(p=>{
+  let goals=data.goals.filter(g=>g.team===i&&g.scorer===p.id).length;
+  let assists=data.goals.filter(g=>g.team===i&&g.assist===p.id).length;
+  let yellow=data.cards.filter(c=>c.team===i&&c.player===p.id&&c.type==="Jaune").length;
+  let red=data.cards.filter(c=>c.team===i&&c.player===p.id&&c.type==="Rouge").length;
+  return `<tr><td>${safe(p.number)} ${safe(p.name||"Joueur")}</td><td>${goals}</td><td>${assists}</td><td>${yellow}</td><td>${red}</td><td>${p.appearances||0}</td></tr>`;
+ }).join("")}</table>`).join("");
 
- let all=[
-  ...data.goals.map(g=>({time:g.time,text:"⚽ But : "+playerName(g.team,g.scorer)+(g.assist?" · Passe : "+playerName(g.team,g.assist):"")+" ("+data.teams[g.team].name+")"})),
-  ...data.cards.map(c=>({time:c.time,text:(c.type==="Jaune"?"🟨":"🟥")+" Carton "+c.type+" : "+playerName(c.team,c.player)})),
-  ...data.substitutions.map(s=>({time:s.time,text:"🔄 Remplacement : "+playerName(s.team,s.out)+" sort, "+playerName(s.team,s.in)+" entre"}))
+ let events=[
+ ...data.goals.map(g=>({time:g.time,text:"⚽ But : "+playerName(g.team,g.scorer)+(g.assist?" · Passe : "+playerName(g.team,g.assist):"")+" ("+data.teams[g.team].name+")"})),
+ ...data.cards.map(c=>({time:c.time,text:(c.type==="Jaune"?"🟨":"🟥")+" Carton "+c.type+" : "+playerName(c.team,c.player)})),
+ ...data.substitutions.map(s=>({time:s.time,text:"🔄 "+playerName(s.team,s.out)+" sort, "+playerName(s.team,s.in)+" entre"}))
  ].sort((a,b)=>b.time-a.time);
- $("events").innerHTML=all.length?all.map(e=>`<div class="event">${esc(e.text)}</div>`).join(""):"Aucun événement pour le moment.";
+ $("events").innerHTML=events.length?events.map(e=>`<div class="event">${safe(e.text)}</div>`).join(""):"Aucun événement pour le moment.";
 
- if(isAdmin){
-  $("editTeams").innerHTML=[0,1].map(i=>`
-   <div class="card">
-   <h3>${esc(data.teams[i].name)}</h3>
-   <label>Nom de l'équipe</label><input id="teamName${i}" value="${esc(data.teams[i].name)}">
-   <label>Nom du coach</label><input id="coachName${i}" value="${esc(data.teams[i].coach)}">
-   ${players(i).map((p,j)=>`
-    <div class="row">
-     <div><label>${p.starter?"Titulaire":"Remplaçant"} - Numéro</label><input id="num${i}_${j}" value="${esc(p.number)}"></div>
-     <div><label>Nom du joueur</label><input id="pname${i}_${j}" value="${esc(p.name)}"></div>
-    </div>`).join("")}
-   </div>`).join("");
-  updatePlayerChoices();updateCardPlayers();updateSubPlayers();
- }
+ if(isAdmin)renderAdmin();
 }
-function fillSelect(el,team,includeEmpty=false){
- let list=players(team);
- el.innerHTML=(includeEmpty?'<option value="">Aucun</option>':"")+list.map(p=>
-  `<option value="${esc(p.id)}">${esc(p.number)} - ${esc(p.name||"Joueur")}</option>`
- ).join("");
+function fillSelect(el,i,empty=false,filter=()=>true){
+ el.innerHTML=(empty?'<option value="">Aucun</option>':"")+teamPlayers(i).filter(filter).map(p=>
+ `<option value="${safe(p.id)}">${safe(p.number)} - ${safe(p.name||"Joueur")}</option>`).join("");
 }
-window.updatePlayerChoices=()=>{
- let t=+$("goalTeam").value;
- fillSelect($("scorer"),t);fillSelect($("assist"),t,true);
+function renderAdmin(){
+ $("editTeams").innerHTML=[0,1].map(i=>`
+ <div class="card">
+ <h3>${safe(data.teams[i].name)}</h3>
+ <label>Nom du coach</label><input id="coach${i}" value="${safe(data.teams[i].coach)}">
+ ${teamPlayers(i).map((p,j)=>`
+ <div class="row">
+  <div><label>${p.starter?"Titulaire":"Remplaçant"} - Numéro</label><input id="num${i}_${j}" value="${safe(p.number)}"></div>
+  <div><label>Nom du joueur</label><input id="name${i}_${j}" value="${safe(p.name)}"></div>
+ </div>`).join("")}
+ </div>`).join("");
+ updateGoalPlayers();updateCardPlayers();updateSubPlayers();
+ $("extraMinutes").value=data.timer.extraMinutes||0;
+}
+window.updateGoalPlayers=()=>{
+ let i=+$("goalTeam").value;
+ fillSelect($("scorer"),i);
+ fillSelect($("assist"),i,true);
 };
 window.updateCardPlayers=()=>fillSelect($("cardPlayer"),+$("cardTeam").value);
 window.updateSubPlayers=()=>{
- let t=+$("subTeam").value;
- $("playerOut").innerHTML=players(t).filter(p=>p.active).map(p=>`<option value="${p.id}">${esc(p.name||"Joueur")}</option>`).join("");
- $("playerIn").innerHTML=players(t).filter(p=>!p.active).map(p=>`<option value="${p.id}">${esc(p.name||"Joueur")}</option>`).join("");
+ let i=+$("subTeam").value;
+ fillSelect($("playerOut"),i,false,p=>p.active);
+ fillSelect($("playerIn"),i,false,p=>!p.active);
 };
-
 window.login=async()=>{
  try{
   await signInWithEmailAndPassword(auth,$("email").value,$("password").value);
-  $("loginMessage").textContent="Connexion en cours...";
- }catch(e){$("loginMessage").textContent="Erreur de connexion. Vérifie ton e-mail et ton mot de passe.";}
+  $("loginMessage").textContent="Connexion...";
+ }catch(e){$("loginMessage").textContent="Connexion impossible. Vérifie tes identifiants.";}
 };
 window.logout=()=>signOut(auth);
 
@@ -296,81 +308,111 @@ onAuthStateChanged(auth,async user=>{
  isAdmin=!!user&&user.uid===ADMIN_UID;
  $("loginArea").classList.toggle("hidden",isAdmin);
  $("adminArea").classList.toggle("hidden",!isAdmin);
+ if(user&&!isAdmin)await signOut(auth);
  if(isAdmin){
-  const snap=await getDoc(ref);
-  if(!snap.exists())await setDoc(ref,data);
-  if(!unsubscribe)listen();
-  render();
- }else{
-  if(user)await signOut(auth);
-  if(!unsubscribe)listen();
-  render();
+  try{
+   const snap=await getDoc(ref);
+   if(!snap.exists())await setDoc(ref,data);
+  }catch(e){$("loginMessage").textContent="Erreur Firebase : "+e.message;}
  }
+ if(!unsubscribe){
+  unsubscribe=onSnapshot(ref,snap=>{
+   if(snap.exists()){
+    let incoming=snap.data();
+    let defaults=defaultData();
+    data={
+     ...defaults,...incoming,
+     teams:(incoming.teams||defaults.teams).map((t,i)=>({
+      ...defaults.teams[i],...t,
+      players:(t.players||defaults.teams[i].players).map((p,j)=>({...defaults.teams[i].players[j],...p}))
+     })),
+     goals:incoming.goals||[],
+     cards:incoming.cards||[],
+     substitutions:incoming.substitutions||[],
+     timer:{...defaults.timer,...incoming.timer}
+    };
+    render();
+   }else render();
+  },e=>{$("status").textContent="Erreur de lecture Firebase";});
+ }
+ render();
 });
-function listen(){
- unsubscribe=onSnapshot(ref,snap=>{
-  if(snap.exists()){
-   data=snap.data();
-   if(!data.timer)data.timer={elapsed:0,startedAt:null,finished:false};
-   render();
-  }
- },err=>console.log(err));
-}
-listen();
 
 window.saveTeams=async()=>{
- if(!isAdmin)return;
- for(let i=0;i<2;i++){
-  data.teams[i].name=$("teamName"+i).value.trim();
-  data.teams[i].coach=$("coachName"+i).value.trim();
-  players(i).forEach((p,j)=>{
-   p.number=$("num"+i+"_"+j).value.trim();
-   p.name=$("pname"+i+"_"+j).value.trim();
-  });
- }
- await save();render();alert("Compositions enregistrées !");
+ try{
+  for(let i=0;i<2;i++){
+   data.teams[i].coach=$("coach"+i).value.trim();
+   teamPlayers(i).forEach((p,j)=>{
+    p.number=$("num"+i+"_"+j).value.trim();
+    p.name=$("name"+i+"_"+j).value.trim();
+   });
+  }
+  await save();render();alert("Compositions enregistrées !");
+ }catch(e){alert("Erreur : "+e.message);}
 };
 window.addGoal=async()=>{
- if(!isAdmin)return;
- let t=+$("goalTeam").value;
- data.goals.push({team:t,scorer:$("scorer").value,assist:$("assist").value||null,time:Date.now()});
- await save();render();
+ try{
+  let i=+$("goalTeam").value;
+  let scorer=$("scorer").value;
+  if(!scorer)return alert("Choisis le buteur.");
+  data.goals.push({team:i,scorer,assist:$("assist").value||null,time:Date.now()});
+  await save();render();
+ }catch(e){alert(e.message);}
 };
 window.addCard=async()=>{
- if(!isAdmin)return;
- let t=+$("cardTeam").value;
- data.cards.push({team:t,player:$("cardPlayer").value,type:$("cardType").value,time:Date.now()});
- await save();render();
+ try{
+  let i=+$("cardTeam").value;
+  if(!$("cardPlayer").value)return alert("Choisis un joueur.");
+  data.cards.push({team:i,player:$("cardPlayer").value,type:$("cardType").value,time:Date.now()});
+  await save();render();
+ }catch(e){alert(e.message);}
 };
 window.makeSubstitution=async()=>{
- if(!isAdmin)return;
- let t=+$("subTeam").value;
- let out=$("playerOut").value,inside=$("playerIn").value;
- if(!out||!inside){alert("Choisis un joueur qui sort et un joueur qui entre.");return;}
- let pOut=players(t).find(p=>p.id===out);
- let pIn=players(t).find(p=>p.id===inside);
- pOut.active=false;pIn.active=true;pIn.appearances=(pIn.appearances||0)+1;
- data.substitutions.push({team:t,out:out,in:inside,time:Date.now()});
- await save();render();
+ try{
+  let i=+$("subTeam").value;
+  let out=$("playerOut").value,inside=$("playerIn").value;
+  if(!out||!inside)return alert("Choisis les deux joueurs.");
+  let a=findPlayer(i,out),b=findPlayer(i,inside);
+  if(!a||!b)return;
+  a.active=false;b.active=true;b.appearances=(b.appearances||0)+1;
+  data.substitutions.push({team:i,out, in:inside,time:Date.now()});
+  await save();render();
+ }catch(e){alert(e.message);}
+};
+window.saveExtra=async()=>{
+ try{
+  let n=Number($("extraMinutes").value);
+  if(!Number.isInteger(n)||n<0||n>30)return alert("Entre un nombre de minutes entre 0 et 30.");
+  data.timer.extraMinutes=n;
+  await save();render();
+ }catch(e){alert(e.message);}
 };
 window.startTimer=async()=>{
- if(!isAdmin||data.timer.finished)return;
- if(!data.timer.startedAt)data.timer.startedAt=Date.now();
- await save();render();
+ try{
+  if(data.timer.finished)return alert("Le match est terminé.");
+  if(!data.timer.startedAt)data.timer.startedAt=Date.now();
+  await save();render();
+ }catch(e){alert(e.message);}
 };
 window.pauseTimer=async()=>{
- if(!isAdmin||!data.timer.startedAt)return;
- data.timer.elapsed=elapsed();
- data.timer.startedAt=null;
- await save();render();
+ try{
+  if(!data.timer.startedAt)return;
+  data.timer.elapsed=elapsed();
+  data.timer.startedAt=null;
+  await save();render();
+ }catch(e){alert(e.message);}
 };
 window.finishMatch=async()=>{
- if(!isAdmin)return;
- if(data.timer.startedAt)data.timer.elapsed=elapsed();
- data.timer.startedAt=null;data.timer.finished=true;
- await save();render();
+ if(!confirm("Terminer définitivement le match ?"))return;
+ try{
+  if(data.timer.startedAt)data.timer.elapsed=elapsed();
+  data.timer.startedAt=null;data.timer.finished=true;
+  await save();render();
+ }catch(e){alert(e.message);}
 };
-clockInterval=setInterval(()=>$("clock").textContent=formatTime(elapsed()),1000);
+setInterval(()=>{
+ $("clock").textContent=clockText(elapsed());
+},1000);
 </script>
 </body>
 </html>
