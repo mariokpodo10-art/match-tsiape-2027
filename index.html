@@ -216,7 +216,7 @@ function render(){
     <div class="pitchplayer-name">${safe(p.name||'')}</div>
    </div>`).join('');
  });
- $('compositions').innerHTML=[0,1].map(i=>{const a=players(i).filter(p=>p.starter),b=players(i).filter(p=>!p.starter);return `<div class="lineup"><h3>${safe(data.teams[i].name)}</h3><div class="tag">TITULAIRES</div>${a.map(p=>`<div class="subplayer">${safe(p.number)} — ${safe(p.name||'À définir')}</div>`).join('')}<div class="tag">REMPLAÇANTS</div>${b.map(p=>`<div class="subplayer">${safe(p.number)} — ${safe(p.name||'À définir')}</div>`).join('')}<p class="muted"><b>Coach :</b> ${safe(data.teams[i].coach||'À définir')}</p></div>`}).join('');
+ $('compositions').innerHTML=[0,1].map(i=>{const a=players(i).filter(p=>p.starter),b=players(i).filter(p=>!p.starter);return `<div class="lineup"><h3>${safe(data.teams[i].name)}</h3><div class="tag">TITULAIRES</div>${a.map(p=>`<div class="subplayer">${safe(p.number||'')} — ${safe(p.name||'')}</div>`).join('')}<div class="tag">REMPLAÇANTS</div>${b.map(p=>`<div class="subplayer">${safe(p.number||'')} — ${safe(p.name||'')}</div>`).join('')}<p class="muted"><b>Coach :</b> ${safe(data.teams[i].coach||'À définir')}</p></div>`}).join('');
  $('statistics').innerHTML=[0,1].map(i=>`<h3>${safe(data.teams[i].name)}</h3><table><tr><th>Joueur</th><th>Buts</th><th>Passes</th><th>🟨</th><th>🟥</th><th>Prés.</th></tr>${players(i).map(p=>{const n=data.goals.filter(g=>g.team===i&&g.scorer===p.id).length,a=data.goals.filter(g=>g.team===i&&g.assist===p.id).length,y=data.cards.filter(c=>c.team===i&&c.player===p.id&&c.type==='Jaune').length,r=data.cards.filter(c=>c.team===i&&c.player===p.id&&c.type==='Rouge').length;return `<tr><td>${safe(p.number)} ${safe(p.name||'Joueur')}</td><td>${n}</td><td>${a}</td><td>${y}</td><td>${r}</td><td>${p.appearances||0}</td></tr>`}).join('')}</table>`).join('');
  const ev=[...data.goals.map(g=>({...g,text:'⚽ But : '+playerName(g.team,g.scorer)+(g.assist?' · Passe : '+playerName(g.team,g.assist):'')+' ('+data.teams[g.team].name+')'})),...data.cards.map(c=>({...c,text:(c.type==='Jaune'?'🟨':'🟥')+' Carton '+c.type+' : '+playerName(c.team,c.player)+' ('+data.teams[c.team].name+')'})),...data.substitutions.map(s=>({...s,text:'🔄 '+playerName(s.team,s.out)+' sort, '+playerName(s.team,s.in)+' entre ('+data.teams[s.team].name+')'}))];
  ev.sort((a,b)=>(b.time||0)-(a.time||0));
@@ -255,7 +255,7 @@ onAuthStateChanged(auth,async user=>{
    if(s.exists()){
     const inc=s.data(),d=defaultData();
     data={...d,...inc,
-     teams:(inc.teams||d.teams).map((t,i)=>{const base=d.teams[i],old=t.players||[];return{...base,...t,players:Array.from({length:15},(_,j)=>({...base.players[j],...(old[j]||{}),number:((old[j]?.name||'').trim()===''&&(old[j]?.number===String(j+1)))?'':(old[j]?.number??base.players[j].number)}))}}),
+     teams:(inc.teams||d.teams).map((t,i)=>{const base=d.teams[i],old=t.players||[];return{...base,...t,players:Array.from({length:15},(_,j)=>({...base.players[j],...(old[j]||{})}))}}),
      goals:inc.goals||[],cards:inc.cards||[],substitutions:inc.substitutions||[],
      timer:{...d.timer,...inc.timer,durations:{...d.timer.durations,...(inc.timer?.durations||{})},extra:{...d.timer.extra,...(inc.timer?.extra||{})}}
     };
