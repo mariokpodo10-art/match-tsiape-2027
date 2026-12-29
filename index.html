@@ -37,8 +37,8 @@ label{font-size:12px;color:#d5dee5}.row{display:grid;grid-template-columns:1fr 1
 .pitch{
   position:relative;
   isolation:isolate;
-  background:repeating-linear-gradient(90deg,#087653 0,#087653 12.5%,#086b4e 12.5%,#086b4e 25%);
-  border:5px solid #a99c2c;
+  background:#087653;
+  border:5px solid #fff;
   border-radius:34px;
   padding:28px 12px;
   min-height:390px;
@@ -50,7 +50,7 @@ label{font-size:12px;color:#d5dee5}.row{display:grid;grid-template-columns:1fr 1
   position:absolute;
   z-index:0;
   inset:4%;
-  border:3px solid #c7e5d9;
+  border:3px solid #fff;
   border-radius:19px;
   pointer-events:none;
 }
@@ -59,7 +59,7 @@ label{font-size:12px;color:#d5dee5}.row{display:grid;grid-template-columns:1fr 1
   position:absolute;
   z-index:0;
   width:100px;height:100px;
-  border:3px solid #c7e5d9;
+  border:3px solid #fff;
   border-radius:50%;
   left:50%;top:50%;
   transform:translate(-50%,-50%);
@@ -67,11 +67,11 @@ label{font-size:12px;color:#d5dee5}.row{display:grid;grid-template-columns:1fr 1
 }
 .pitch-midline{
   position:absolute;z-index:0;left:50%;top:4%;bottom:4%;
-  border-left:3px solid #c7e5d9;pointer-events:none;
+  border-left:3px solid #fff;pointer-events:none;
 }
 .pitch-box{
   position:absolute;z-index:0;top:31%;height:38%;width:11%;
-  border:3px solid #c7e5d9;pointer-events:none;
+  border:3px solid #fff;pointer-events:none;
 }
 .pitch-box.left{left:4%}.pitch-box.right{right:4%}
 .pitchgrid{
@@ -97,11 +97,11 @@ label{font-size:12px;color:#d5dee5}.row{display:grid;grid-template-columns:1fr 1
   border:4px solid #fff;font-size:20px;font-weight:900;
   box-shadow:0 3px 8px #0005;
 }
-.number.w{background:#287be0;color:#fff;border-color:#1596c6}
-.number.b{background:#f18a12;color:#fff;border-color:#d46c09}
+.number.w{background:#fff;color:#17232c;border-color:#fff}
+.number.b{background:#287be0;color:#fff;border-color:#fff}
 .pitchplayer-name{
   display:block;background:#071521;color:#fff;
-  border:2px solid #a88a35;border-radius:12px;
+  border:2px solid #fff;border-radius:12px;
   padding:10px 4px;font-size:12px;line-height:1.2;
   min-height:42px;overflow-wrap:anywhere;
 }
@@ -216,7 +216,7 @@ function render(){
     <div class="pitchplayer-name">${safe(p.name||'')}</div>
    </div>`).join('');
  });
- $('compositions').innerHTML=[0,1].map(i=>{const a=players(i).filter(p=>p.starter),b=players(i).filter(p=>!p.starter);return `<div class="lineup"><h3>${safe(data.teams[i].name)}</h3><div class="tag">TITULAIRES</div>${a.map(p=>`<div class="subplayer">${safe(p.number||'')} — ${safe(p.name||'')}</div>`).join('')}<div class="tag">REMPLAÇANTS</div>${b.map(p=>`<div class="subplayer">${safe(p.number||'')} — ${safe(p.name||'')}</div>`).join('')}<p class="muted"><b>Coach :</b> ${safe(data.teams[i].coach||'À définir')}</p></div>`}).join('');
+ $('compositions').innerHTML=[0,1].map(i=>{const a=players(i).filter(p=>p.starter),b=players(i).filter(p=>!p.starter);return `<div class="lineup"><h3>${safe(data.teams[i].name)}</h3><div class="tag">TITULAIRES</div>${a.map(p=>`<div class="subplayer">${safe(p.number)} — ${safe(p.name||'À définir')}</div>`).join('')}<div class="tag">REMPLAÇANTS</div>${b.map(p=>`<div class="subplayer">${safe(p.number)} — ${safe(p.name||'À définir')}</div>`).join('')}<p class="muted"><b>Coach :</b> ${safe(data.teams[i].coach||'À définir')}</p></div>`}).join('');
  $('statistics').innerHTML=[0,1].map(i=>`<h3>${safe(data.teams[i].name)}</h3><table><tr><th>Joueur</th><th>Buts</th><th>Passes</th><th>🟨</th><th>🟥</th><th>Prés.</th></tr>${players(i).map(p=>{const n=data.goals.filter(g=>g.team===i&&g.scorer===p.id).length,a=data.goals.filter(g=>g.team===i&&g.assist===p.id).length,y=data.cards.filter(c=>c.team===i&&c.player===p.id&&c.type==='Jaune').length,r=data.cards.filter(c=>c.team===i&&c.player===p.id&&c.type==='Rouge').length;return `<tr><td>${safe(p.number)} ${safe(p.name||'Joueur')}</td><td>${n}</td><td>${a}</td><td>${y}</td><td>${r}</td><td>${p.appearances||0}</td></tr>`}).join('')}</table>`).join('');
  const ev=[...data.goals.map(g=>({...g,text:'⚽ But : '+playerName(g.team,g.scorer)+(g.assist?' · Passe : '+playerName(g.team,g.assist):'')+' ('+data.teams[g.team].name+')'})),...data.cards.map(c=>({...c,text:(c.type==='Jaune'?'🟨':'🟥')+' Carton '+c.type+' : '+playerName(c.team,c.player)+' ('+data.teams[c.team].name+')'})),...data.substitutions.map(s=>({...s,text:'🔄 '+playerName(s.team,s.out)+' sort, '+playerName(s.team,s.in)+' entre ('+data.teams[s.team].name+')'}))];
  ev.sort((a,b)=>(b.time||0)-(a.time||0));
@@ -255,7 +255,7 @@ onAuthStateChanged(auth,async user=>{
    if(s.exists()){
     const inc=s.data(),d=defaultData();
     data={...d,...inc,
-     teams:(inc.teams||d.teams).map((t,i)=>{const base=d.teams[i],old=t.players||[];return{...base,...t,players:Array.from({length:15},(_,j)=>({...base.players[j],...(old[j]||{})}))}}),
+     teams:(inc.teams||d.teams).map((t,i)=>{const base=d.teams[i],old=t.players||[];return{...base,...t,players:Array.from({length:15},(_,j)=>({...base.players[j],...(old[j]||{}),number:((old[j]?.name||'').trim()===''&&(old[j]?.number===String(j+1)))?'':(old[j]?.number??base.players[j].number)}))}}),
      goals:inc.goals||[],cards:inc.cards||[],substitutions:inc.substitutions||[],
      timer:{...d.timer,...inc.timer,durations:{...d.timer.durations,...(inc.timer?.durations||{})},extra:{...d.timer.extra,...(inc.timer?.extra||{})}}
     };
