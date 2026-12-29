@@ -75,19 +75,22 @@ label{font-size:12px;color:#d5dee5}.row{display:grid;grid-template-columns:1fr 1
 }
 .pitch-box.left{left:4%}.pitch-box.right{right:4%}
 .pitchgrid{
-  position:relative;z-index:1;
-  display:grid;grid-template-columns:1fr 1fr;
-  min-height:325px;gap:10px;
+  position:absolute;z-index:1;inset:4%;
+  display:block;min-height:0;pointer-events:none;
 }
-.pitchside{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  grid-template-rows:1fr 1fr;
-  align-items:center;justify-items:center;
-  gap:12px 5px;
-  min-width:0;
+.pitchside{display:contents}
+.pitchplayer{
+  position:absolute;transform:translate(-50%,-50%);
+  text-align:center;font-weight:bold;width:20%;min-width:0;
 }
-.pitchplayer{text-align:center;font-weight:bold;width:100%;min-width:0}
+.pitch0 .pitchplayer:nth-child(1){top:15%;left:40%}
+.pitch0 .pitchplayer:nth-child(2){top:45%;left:8%}
+.pitch0 .pitchplayer:nth-child(3){top:45%;left:27%}
+.pitch0 .pitchplayer:nth-child(4){top:76%;left:40%}
+#pitch1 .pitchplayer:nth-child(1){top:15%;left:60%}
+#pitch1 .pitchplayer:nth-child(2){top:45%;left:75%}
+#pitch1 .pitchplayer:nth-child(3){top:45%;left:93%}
+#pitch1 .pitchplayer:nth-child(4){top:76%;left:60%}
 .number{
   width:48px;height:48px;border-radius:50%;
   display:grid;place-items:center;margin:0 auto 8px;
@@ -115,9 +118,8 @@ td,th{padding:8px 3px;border-bottom:1px solid var(--line);text-align:center}td:f
 footer{text-align:center;color:#84939f;font-size:11px;padding:18px}
 @media(max-width:520px){
   .scorebig{font-size:34px}.team h2{font-size:11px}.clock{font-size:36px}.row{gap:5px}
-  .pitch{min-height:340px;padding:22px 7px;border-radius:25px}
-  .pitchgrid{min-height:290px;gap:4px}
-  .pitchside{gap:8px 3px}
+  .pitch{min-height:390px;padding:22px 7px;border-radius:25px}
+  .pitchgrid{inset:4%}
   .number{width:39px;height:39px;font-size:17px;border-width:3px;margin-bottom:6px}
   .pitchplayer-name{font-size:10px;padding:8px 2px;min-height:36px;border-radius:9px}
   .pitch:after{width:70px;height:70px}
@@ -138,7 +140,7 @@ footer{text-align:center;color:#84939f;font-size:11px;padding:18px}
   <div class="muted" id="clockHint">Chronomètre du match</div>
   <div class="venue">TERRAIN DE PETITS POTEAUX DE TSIAPÉ</div><div class="muted">Match 4 contre 4</div>
 </section>
-<details class="panel"><summary>⚽ COMPOSITION DES ÉQUIPES</summary><div class="inside"><h3>Terrain de petits poteaux · 4 contre 4</h3><div class="pitch"><div class="pitch-midline"></div><div class="pitch-box left"></div><div class="pitch-box right"></div><div class="pitchgrid"><div class="pitchside" id="pitch0"></div><div class="pitchside" id="pitch1"></div></div></div><div id="compositions"></div></div></details>
+<details class="panel"><summary>⚽ COMPOSITION DES ÉQUIPES</summary><div class="inside"><h3>Terrain de petits poteaux · 4 contre 4</h3><div class="pitch"><div class="pitch-midline"></div><div class="pitch-box left"></div><div class="pitch-box right"></div><div class="pitchgrid"><div class="pitchside pitch0" id="pitch0"></div><div class="pitchside" id="pitch1"></div></div></div><div id="compositions"></div></div></details>
 <details class="panel"><summary>📋 ÉVÉNEMENTS DU JEU</summary><div class="inside"><p class="muted">Buts, remplacements, cartons et temps additionnel avec la période et la minute.</p><div id="events">Aucun événement pour le moment.</div></div></details>
 <details class="panel"><summary>📊 STATISTIQUES DES JOUEURS</summary><div class="inside" id="statistics"></div></details>
 <details class="panel"><summary>🔐 ESPACE ADMINISTRATEUR</summary>
@@ -182,7 +184,7 @@ import{getAuth,signInWithEmailAndPassword,signOut,onAuthStateChanged}from'https:
 const firebaseConfig={apiKey:'AIzaSyAnknvfGJJp-bogBAPdZNxQLPxL-Letn4w',authDomain:'match-de-retrouvailles.firebaseapp.com',projectId:'match-de-retrouvailles',storageBucket:'match-de-retrouvailles.firebasestorage.app',messagingSenderId:'907610455637',appId:'1:907610455637:web:54d751e2bec38dd2aa1edc'};
 const ADMIN_UID='TpvMsUBMuYRvzQWevNjcXxC0r332';
 const app=initializeApp(firebaseConfig),db=getFirestore(app),auth=getAuth(app),ref=doc(db,'match','score');
-const makeTeam=(prefix,name,color)=>({name,color,coach:'À définir',players:Array.from({length:15},(_,i)=>({id:prefix+i,number:String(i+1),name:'',starter:i<4,active:i<4,appearances:i<4?1:0}))});
+const makeTeam=(prefix,name,color)=>({name,color,coach:'À définir',players:Array.from({length:15},(_,i)=>({id:prefix+i,number:'',name:'',starter:i<4,active:i<4,appearances:i<4?1:0}))});
 const defaultData=()=>({teams:[makeTeam('j','JEUNES LEADERS FC','white'),makeTeam('v','JEUNES VAILLANTS FC','blue')],goals:[],cards:[],substitutions:[],timer:{period:1,elapsed:0,startedAt:null,finished:false,durations:{1:15,2:15},extra:{1:0,2:0}}});
 let data=defaultData(),isAdmin=false,unsubscribe=null,autoStopped=false;
 const $=id=>document.getElementById(id);
@@ -210,8 +212,8 @@ function render(){
  [0,1].forEach(i=>{
   $('pitch'+i).innerHTML=players(i).filter(p=>p.starter&&p.active).slice(0,4).map(p=>`
    <div class="pitchplayer">
-    <div class="number ${i===0?'w':'b'}">${safe(p.number)}</div>
-    <div class="pitchplayer-name">${safe(p.name||'À définir')}</div>
+    <div class="number ${i===0?'w':'b'}">${safe(p.number||'')}</div>
+    <div class="pitchplayer-name">${safe(p.name||'')}</div>
    </div>`).join('');
  });
  $('compositions').innerHTML=[0,1].map(i=>{const a=players(i).filter(p=>p.starter),b=players(i).filter(p=>!p.starter);return `<div class="lineup"><h3>${safe(data.teams[i].name)}</h3><div class="tag">TITULAIRES</div>${a.map(p=>`<div class="subplayer">${safe(p.number)} — ${safe(p.name||'À définir')}</div>`).join('')}<div class="tag">REMPLAÇANTS</div>${b.map(p=>`<div class="subplayer">${safe(p.number)} — ${safe(p.name||'À définir')}</div>`).join('')}<p class="muted"><b>Coach :</b> ${safe(data.teams[i].coach||'À définir')}</p></div>`}).join('');
@@ -253,7 +255,7 @@ onAuthStateChanged(auth,async user=>{
    if(s.exists()){
     const inc=s.data(),d=defaultData();
     data={...d,...inc,
-     teams:(inc.teams||d.teams).map((t,i)=>{const base=d.teams[i],old=t.players||[];return{...base,...t,players:Array.from({length:15},(_,j)=>({...base.players[j],...(old[j]||{})}))}}),
+     teams:(inc.teams||d.teams).map((t,i)=>{const base=d.teams[i],old=t.players||[];return{...base,...t,players:Array.from({length:15},(_,j)=>({...base.players[j],...(old[j]||{}),number:((old[j]?.name||'').trim()===''&&(old[j]?.number===String(j+1)))?'':(old[j]?.number??base.players[j].number)}))}}),
      goals:inc.goals||[],cards:inc.cards||[],substitutions:inc.substitutions||[],
      timer:{...d.timer,...inc.timer,durations:{...d.timer.durations,...(inc.timer?.durations||{})},extra:{...d.timer.extra,...(inc.timer?.extra||{})}}
     };
