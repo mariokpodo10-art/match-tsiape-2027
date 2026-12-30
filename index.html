@@ -26,6 +26,13 @@ main{max-width:900px;margin:auto;padding:12px}
 .scorebig{font-size:42px;font-weight:900;white-space:nowrap;color:var(--gold);letter-spacing:2px}
 .clock{font-size:42px;font-weight:900;font-variant-numeric:tabular-nums;letter-spacing:2px;margin:10px 0 2px}
 .period{font-size:12px;color:var(--gold);font-weight:900}.venue{font-size:11px;color:var(--muted);margin-top:14px}
+.countdown{margin:17px auto 5px;padding:14px 10px;max-width:520px;border:1px solid #8d7546;border-radius:14px;background:#111c25}
+.countdown-title{color:var(--gold);font-size:11px;font-weight:900;letter-spacing:1.5px;margin-bottom:10px}
+.countdown-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.countdown-unit{background:#243442;border-radius:9px;padding:9px 3px}
+.countdown-number{display:block;font-size:25px;font-weight:900;font-variant-numeric:tabular-nums;color:#fff}
+.countdown-label{display:block;font-size:9px;color:var(--muted);margin-top:3px;text-transform:uppercase}
+.countdown-note{font-size:10px;color:var(--muted);margin-top:9px}
 .panel{overflow:hidden}.panel summary{list-style:none;padding:17px;font-size:14px;font-weight:900;cursor:pointer;background:linear-gradient(90deg,#2b3c49,#1b2934)}
 .panel summary::-webkit-details-marker{display:none}.panel summary:after{content:'＋';float:right;color:var(--gold);font-size:19px}
 .panel[open] summary:after{content:'−'}.inside{padding:14px}.muted{color:var(--muted);font-size:12px}
@@ -33,57 +40,15 @@ button{border:0;border-radius:9px;padding:11px 13px;margin:4px 3px;background:va
 button.secondary{background:#344653;color:#fff;border:1px solid #60717e}
 input,select{width:100%;padding:11px;margin:5px 0 10px;border-radius:8px;border:1px solid #9caab5;background:#fff;color:#17232c}
 label{font-size:12px;color:#d5dee5}.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-
-/* Nouveau terrain inspiré de l'image fournie */
-.pitch{
-  position:relative;
-  isolation:isolate;
-  background:repeating-linear-gradient(90deg,#087653 0,#087653 12.5%,#086b4e 12.5%,#086b4e 25%);
-  border:5px solid #ffffff;
-  border-radius:34px;
-  padding:28px 12px;
-  min-height:390px;
-  overflow:hidden;
-  box-shadow:inset 0 0 0 5px #075b45,0 8px 18px #0003;
-}
-.pitch:before{
-  content:"";
-  position:absolute;
-  z-index:0;
-  inset:4%;
-  border:3px solid #c7e5d9;
-  border-radius:19px;
-  pointer-events:none;
-}
-.pitch:after{
-  content:"";
-  position:absolute;
-  z-index:0;
-  width:100px;height:100px;
-  border:3px solid #c7e5d9;
-  border-radius:50%;
-  left:50%;top:50%;
-  transform:translate(-50%,-50%);
-  pointer-events:none;
-}
-.pitch-midline{
-  position:absolute;z-index:0;left:50%;top:4%;bottom:4%;
-  border-left:3px solid #c7e5d9;pointer-events:none;
-}
-.pitch-box{
-  position:absolute;z-index:0;top:31%;height:38%;width:11%;
-  border:3px solid #c7e5d9;pointer-events:none;
-}
+.pitch{position:relative;isolation:isolate;background:repeating-linear-gradient(90deg,#087653 0,#087653 12.5%,#086b4e 12.5%,#086b4e 25%);border:5px solid #ffffff;border-radius:34px;padding:28px 12px;min-height:390px;overflow:hidden;box-shadow:inset 0 0 0 5px #075b45,0 8px 18px #0003}
+.pitch:before{content:"";position:absolute;z-index:0;inset:4%;border:3px solid #c7e5d9;border-radius:19px;pointer-events:none}
+.pitch:after{content:"";position:absolute;z-index:0;width:100px;height:100px;border:3px solid #c7e5d9;border-radius:50%;left:50%;top:50%;transform:translate(-50%,-50%);pointer-events:none}
+.pitch-midline{position:absolute;z-index:0;left:50%;top:4%;bottom:4%;border-left:3px solid #c7e5d9;pointer-events:none}
+.pitch-box{position:absolute;z-index:0;top:31%;height:38%;width:11%;border:3px solid #c7e5d9;pointer-events:none}
 .pitch-box.left{left:4%}.pitch-box.right{right:4%}
-.pitchgrid{
-  position:absolute;z-index:1;inset:4%;
-  display:block;min-height:0;pointer-events:none;
-}
+.pitchgrid{position:absolute;z-index:1;inset:4%;display:block;min-height:0;pointer-events:none}
 .pitchside{display:contents}
-.pitchplayer{
-  position:absolute;transform:translate(-50%,-50%);
-  text-align:center;font-weight:bold;width:20%;min-width:0;
-}
+.pitchplayer{position:absolute;transform:translate(-50%,-50%);text-align:center;font-weight:bold;width:20%;min-width:0}
 .pitch0 .pitchplayer:nth-child(1){top:15%;left:40%}
 .pitch0 .pitchplayer:nth-child(2){top:45%;left:8%}
 .pitch0 .pitchplayer:nth-child(3){top:45%;left:27%}
@@ -92,20 +57,10 @@ label{font-size:12px;color:#d5dee5}.row{display:grid;grid-template-columns:1fr 1
 #pitch1 .pitchplayer:nth-child(2){top:45%;left:75%}
 #pitch1 .pitchplayer:nth-child(3){top:45%;left:93%}
 #pitch1 .pitchplayer:nth-child(4){top:76%;left:60%}
-.number{
-  width:48px;height:48px;border-radius:50%;
-  display:grid;place-items:center;margin:0 auto 8px;
-  border:4px solid #fff;font-size:20px;font-weight:900;
-  box-shadow:0 3px 8px #0005;
-}
+.number{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;margin:0 auto 8px;border:4px solid #fff;font-size:20px;font-weight:900;box-shadow:0 3px 8px #0005}
 .number.w{background:#ffffff;color:#17232c;border-color:#ffffff}
 .number.b{background:#287be0;color:#ffffff;border-color:#ffffff}
-.pitchplayer-name{
-  display:block;background:#071521;color:#fff;
-  border:2px solid #ffffff;border-radius:12px;
-  padding:10px 4px;font-size:12px;line-height:1.2;
-  min-height:42px;overflow-wrap:anywhere;
-}
+.pitchplayer-name{display:block;background:#071521;color:#fff;border:2px solid #ffffff;border-radius:12px;padding:10px 4px;font-size:12px;line-height:1.2;min-height:42px;overflow-wrap:anywhere}
 .lineup{padding:12px;background:#17242e;border:1px solid var(--line);border-radius:11px;margin-top:10px}
 .lineup h3{font-size:14px}.subplayer{padding:7px 3px;border-bottom:1px solid #394854;font-size:12px}
 .tag{color:var(--gold);font-size:11px;font-weight:900;margin-top:12px}
@@ -117,21 +72,23 @@ td,th{padding:8px 3px;border-bottom:1px solid var(--line);text-align:center}td:f
 .teamedit{padding:10px;background:#182630;border:1px solid var(--line);border-radius:10px;margin:10px 0}
 .hint{font-size:11px;color:var(--muted);line-height:1.5}
 footer{text-align:center;color:#84939f;font-size:11px;padding:18px}
-@media(max-width:520px){
-  .scorebig{font-size:34px}.team h2{font-size:11px}.clock{font-size:36px}.row{gap:5px}
-  .pitch{min-height:390px;padding:22px 7px;border-radius:25px}
-  .pitchgrid{inset:4%}
-  .number{width:39px;height:39px;font-size:17px;border-width:3px;margin-bottom:6px}
-  .pitchplayer-name{font-size:10px;padding:8px 2px;min-height:36px;border-radius:9px}
-  .pitch:after{width:70px;height:70px}
-}
-</style>
+@media(max-width:520px){.scorebig{font-size:34px}.team h2{font-size:11px}.clock{font-size:36px}.row{gap:5px}.pitch{min-height:390px;padding:22px 7px;border-radius:25px}.pitchgrid{inset:4%}.number{width:39px;height:39px;font-size:17px;border-width:3px;margin-bottom:6px}.pitchplayer-name{font-size:10px;padding:8px 2px;min-height:36px;border-radius:9px}.pitch:after{width:70px;height:70px}.countdown-number{font-size:21px}}</style>
 </head>
 <body>
-<header><div class="eyebrow">MDR · 2027</div><h1>MATCH DE RETROUVAILLES</h1><p>TSIAPÉ · 1er JANVIER 2027 · DÉBUT PRÉVU 06H30</p></header>
+<header><div class="eyebrow">MDR · 2027</div><h1>MATCH DE RETROUVAILLES</h1><p id="headerDate">TSIAPÉ · 1er JANVIER 2027 · DÉBUT PRÉVU 06H30</p></header>
 <main>
 <section class="card scorecard">
   <div id="status" class="statuspill">EN ATTENTE</div>
+  <div class="countdown" aria-live="polite">
+    <div class="countdown-title">COMPTE À REBOURS AVANT LE COUP D’ENVOI</div>
+    <div class="countdown-grid">
+      <div class="countdown-unit"><span class="countdown-number" id="countDays">00</span><span class="countdown-label">Jours</span></div>
+      <div class="countdown-unit"><span class="countdown-number" id="countHours">00</span><span class="countdown-label">Heures</span></div>
+      <div class="countdown-unit"><span class="countdown-number" id="countMinutes">00</span><span class="countdown-label">Minutes</span></div>
+      <div class="countdown-unit"><span class="countdown-number" id="countSeconds">00</span><span class="countdown-label">Secondes</span></div>
+    </div>
+    <div class="countdown-note" id="countdownNote">En attente du coup d’envoi prévu.</div>
+  </div>
   <div class="score">
     <div class="team"><div class="jersey white">👕</div><h2 id="teamName0">JEUNES LEADERS FC</h2><small>Maillots blancs</small></div>
     <div class="scorebig"><span id="score0">0</span> - <span id="score1">0</span></div>
@@ -154,6 +111,10 @@ footer{text-align:center;color:#84939f;font-size:11px;padding:18px}
   </div>
   <div id="adminArea" class="hidden">
     <p>Administrateur connecté.</p><button type="button" class="secondary" onclick="logout()">Déconnexion</button>
+    <h3 class="admin-title">Date et heure du coup d’envoi</h3>
+    <p class="hint">Modifie ici la date ou l’heure prévue. Après l’enregistrement, le nouveau décompte sera visible automatiquement par tous les visiteurs.</p>
+    <label>Date et heure prévues</label><input id="kickoffInput" type="datetime-local">
+    <button type="button" onclick="saveKickoff()">Enregistrer le coup d’envoi</button>
     <h3 class="admin-title">Durée des mi-temps</h3><p class="hint">Tu peux modifier ces durées depuis l'administration. Les valeurs sont enregistrées pour tous les visiteurs.</p>
     <div class="row"><div><label>1re mi-temps (minutes)</label><input id="duration1" type="number" min="1" max="120"></div><div><label>2e mi-temps (minutes)</label><input id="duration2" type="number" min="1" max="120"></div></div>
     <div class="row"><div><label>Temps additionnel 1re mi-temps</label><input id="extra1" type="number" min="0" max="30"></div><div><label>Temps additionnel 2e mi-temps</label><input id="extra2" type="number" min="0" max="30"></div></div>
@@ -167,7 +128,7 @@ footer{text-align:center;color:#84939f;font-size:11px;padding:18px}
     <p class="hint">Tu peux corriger le score affiché si une action a été oubliée ou mal enregistrée. Les buts individuels restent dans les statistiques.</p>
     <div class="row"><div><label>Score JEUNES LEADERS FC</label><input id="manualScore0" type="number" min="0" max="99" step="1"></div><div><label>Score JEUNES VAILLANTS FC</label><input id="manualScore1" type="number" min="0" max="99" step="1"></div></div>
     <button type="button" onclick="saveManualScore()">Enregistrer les scores</button>
-    <h3 class="admin-title">Modifier les compositions</h3><div id="editTeams"></div><button type="button" onclick="saveTeams()">Enregistrer les compositions</button>
+    <h3 class="admin-title">Modifier les compositions et les effectifs</h3><p class="hint">Chaque équipe peut avoir de 4 à 15 joueurs. Utilise les boutons pour adapter l’effectif au nombre réel de joueurs présents.</p><div id="editTeams"></div><button type="button" onclick="saveTeams()">Enregistrer les compositions</button>
     <h3 class="admin-title">Buts enregistrés · correction</h3><div id="adminGoals" class="hint">Aucun but enregistré.</div>
     <h3 class="admin-title">Ajouter un but</h3>
     <select id="goalTeam" onchange="updateGoalPlayers()"><option value="0">JEUNES LEADERS FC</option><option value="1">JEUNES VAILLANTS FC</option></select>
@@ -175,16 +136,14 @@ footer{text-align:center;color:#84939f;font-size:11px;padding:18px}
     <h3 class="admin-title">Ajouter un carton</h3>
     <select id="cardTeam" onchange="updateCardPlayers()"><option value="0">JEUNES LEADERS FC</option><option value="1">JEUNES VAILLANTS FC</option></select>
     <select id="cardPlayer"></select><select id="cardType"><option value="Jaune">Carton jaune</option><option value="Rouge">Carton rouge</option></select><button type="button" onclick="addCard()">Valider le carton</button>
-    <h3 class="admin-title">Cartons enregistrés</h3>
-    <div id="adminCards" class="hint">Aucun carton enregistré.</div>
+    <h3 class="admin-title">Cartons enregistrés</h3><div id="adminCards" class="hint">Aucun carton enregistré.</div>
     <h3 class="admin-title">Remplacements enregistrés · correction</h3><div id="adminSubs" class="hint">Aucun remplacement enregistré.</div>
     <h3 class="admin-title">Réinitialisation complète</h3>
     <p class="hint">Cette action remet toute l'application à zéro : score, buts, cartons, remplacements, chronomètre, statistiques et compositions. Elle est définitive pour tous les visiteurs.</p>
     <button type="button" class="secondary" onclick="resetApplication()">RÉINITIALISER TOUTE L'APPLICATION</button>
     <h3 class="admin-title">Remplacement des joueurs</h3>
     <select id="subTeam" onchange="updateSubPlayers()"><option value="0">JEUNES LEADERS FC</option><option value="1">JEUNES VAILLANTS FC</option></select>
-    <label>Joueur qui sort</label><select id="playerOut"></select><label>Joueur qui entre</label><select id="playerIn"></select><button type="button" onclick="makeSubstitution()">Valider le remplacement</button>
-  </div>
+    <label>Joueur qui sort</label><select id="playerOut"></select><label>Joueur qui entre</label><select id="playerIn"></select><button type="button" onclick="makeSubstitution()">Valider le remplacement</button></div>
 </div></details>
 </main>
 <footer>Match de Retrouvailles · Tsiapé 2027</footer>
@@ -196,11 +155,11 @@ import{getAuth,signInWithEmailAndPassword,signOut,onAuthStateChanged}from'https:
 const firebaseConfig={apiKey:'AIzaSyAnknvfGJJp-bogBAPdZNxQLPxL-Letn4w',authDomain:'match-de-retrouvailles.firebaseapp.com',projectId:'match-de-retrouvailles',storageBucket:'match-de-retrouvailles.firebasestorage.app',messagingSenderId:'907610455637',appId:'1:907610455637:web:54d751e2bec38dd2aa1edc'};
 const ADMIN_UID='TpvMsUBMuYRvzQWevNjcXxC0r332';
 const app=initializeApp(firebaseConfig),db=getFirestore(app),auth=getAuth(app),ref=doc(db,'match','score');
+const DEFAULT_KICKOFF=Date.UTC(2027,0,1,6,30,0);
 const makeTeam=(prefix,name,color)=>({name,color,coach:'À définir',players:Array.from({length:15},(_,i)=>({id:prefix+i,number:'',name:'',starter:i<4,active:i<4,appearances:i<4?1:0}))});
-const defaultData=()=>({teams:[makeTeam('j','JEUNES LEADERS FC','white'),makeTeam('v','JEUNES VAILLANTS FC','blue')],goals:[],scoreAdjust:[0,0],cards:[],substitutions:[],timer:{period:1,elapsed:0,startedAt:null,finished:false,durations:{1:15,2:15},extra:{1:0,2:0}}});
+const defaultData=()=>({kickoffAt:DEFAULT_KICKOFF,teams:[makeTeam('j','JEUNES LEADERS FC','white'),makeTeam('v','JEUNES VAILLANTS FC','blue')],goals:[],scoreAdjust:[0,0],cards:[],substitutions:[],timer:{period:1,elapsed:0,startedAt:null,finished:false,durations:{1:15,2:15},extra:{1:0,2:0}}});
 let data=defaultData(),isAdmin=false,unsubscribe=null,autoStopped=false;
 const $=id=>document.getElementById(id);
-// L'espace administrateur est absent de la page publique. Accès privé : ajouter #admin à l'URL.
 const adminPanel=$('adminPanel');
 const updateAdminVisibility=()=>{adminPanel.hidden=location.hash!=='#admin';if(!adminPanel.hidden)adminPanel.open=true;};
 updateAdminVisibility();
@@ -215,6 +174,31 @@ function mmss(ms){const s=Math.floor(ms/1000);return String(Math.floor(s/60)).pa
 function limitMs(){const t=data.timer,p=t.period||1;return ((Number(t.durations?.[p])||15)+(Number(t.extra?.[p])||0))*60000}
 function minute(){return Math.floor(elapsed()/60000)}
 function stamp(){return{period:data.timer.period||1,minute:minute(),time:Date.now()}}
+function localDateTimeValue(timestamp){
+ const d=new Date(Number(timestamp));
+ const pad=n=>String(n).padStart(2,'0');
+ return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+}
+function formatKickoff(timestamp){
+ const d=new Date(Number(timestamp));
+ return new Intl.DateTimeFormat('fr-FR',{timeZone:'Africa/Lome',weekday:'long',day:'numeric',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(d);
+}
+function updateCountdown(){
+ const target=Number(data.kickoffAt)||DEFAULT_KICKOFF;
+ const remaining=target-Date.now();
+ if(remaining<=0){
+  $('countDays').textContent='00';$('countHours').textContent='00';$('countMinutes').textContent='00';$('countSeconds').textContent='00';
+  $('countdownNote').textContent='Le coup d’envoi était prévu le '+formatKickoff(target)+'.';
+ }else{
+  const total=Math.floor(remaining/1000);
+  $('countDays').textContent=String(Math.floor(total/86400)).padStart(2,'0');
+  $('countHours').textContent=String(Math.floor((total%86400)/3600)).padStart(2,'0');
+  $('countMinutes').textContent=String(Math.floor((total%3600)/60)).padStart(2,'0');
+  $('countSeconds').textContent=String(total%60).padStart(2,'0');
+  $('countdownNote').textContent='Coup d’envoi prévu le '+formatKickoff(target)+' (heure du Togo).';
+ }
+ $('headerDate').textContent='TSIAPÉ · COUP D’ENVOI PRÉVU : '+formatKickoff(target).toUpperCase();
+}
 async function save(){if(!isAdmin||!auth.currentUser||auth.currentUser.uid!==ADMIN_UID)throw Error('Reconnecte-toi comme administrateur.');await setDoc(ref,data)}
 function eventLabel(e){return (e.period===2?'2e MT':'1re MT')+' · '+(Number(e.minute||0)+1)+'′'}
 function render(){
@@ -224,14 +208,10 @@ function render(){
  $('periodDisplay').textContent=data.timer.finished?'MATCH TERMINÉ':(p===1?'1RE MI-TEMPS':'2E MI-TEMPS');
  $('clockHint').textContent='Durée prévue : '+(data.timer.durations?.[p]||15)+' min · Additionnel : +'+(data.timer.extra?.[p]||0)+' min';
  $('status').textContent=data.timer.finished?'TERMINÉ':data.timer.startedAt?'EN COURS':elapsed()>0?'EN PAUSE':'EN ATTENTE';
-
- // Afficher exactement les quatre titulaires actifs de chaque équipe sur le terrain.
+ updateCountdown();
  [0,1].forEach(i=>{
   $('pitch'+i).innerHTML=players(i).filter(p=>p.starter&&p.active).slice(0,4).map(p=>`
-   <div class="pitchplayer">
-    <div class="number ${i===0?'w':'b'}">${safe(p.number||'')}</div>
-    <div class="pitchplayer-name">${safe(p.name||'')}</div>
-   </div>`).join('');
+   <div class="pitchplayer"><div class="number ${i===0?'w':'b'}">${safe(p.number||'')}</div><div class="pitchplayer-name">${safe(p.name||'')}</div></div>`).join('');
  });
  $('compositions').innerHTML=[0,1].map(i=>{const a=players(i).filter(p=>p.starter),b=players(i).filter(p=>!p.starter);return `<div class="lineup"><h3>${safe(data.teams[i].name)}</h3><div class="tag">TITULAIRES</div>${a.map(p=>`<div class="subplayer">${safe(p.number)} — ${safe(p.name||'À définir')}</div>`).join('')}<div class="tag">REMPLAÇANTS</div>${b.map(p=>`<div class="subplayer">${safe(p.number)} — ${safe(p.name||'À définir')}</div>`).join('')}<p class="muted"><b>Coach :</b> ${safe(data.teams[i].coach||'À définir')}</p></div>`}).join('');
  $('statistics').innerHTML=[0,1].map(i=>`<h3>${safe(data.teams[i].name)}</h3><table><tr><th>Joueur</th><th>Buts</th><th>Passes</th><th>🟨</th><th>🟥</th><th>Prés.</th></tr>${players(i).map(p=>{const n=data.goals.filter(g=>g.team===i&&g.scorer===p.id).length,a=data.goals.filter(g=>g.team===i&&g.assist===p.id).length,y=data.cards.filter(c=>c.team===i&&c.player===p.id&&c.type==='Jaune').length,r=data.cards.filter(c=>c.team===i&&c.player===p.id&&c.type==='Rouge').length;return `<tr><td>${safe(p.number)} ${safe(p.name||'Joueur')}</td><td>${n}</td><td>${a}</td><td>${y}</td><td>${r}</td><td>${p.appearances||0}</td></tr>`}).join('')}</table>`).join('');
@@ -242,8 +222,9 @@ function render(){
 }
 function fill(el,i,empty=false,filter=()=>true){el.innerHTML=(empty?'<option value="">Aucun</option>':'')+players(i).filter(filter).map(p=>`<option value="${safe(p.id)}">${safe(p.number)} — ${safe(p.name||'Joueur')}</option>`).join('')}
 function renderAdmin(){
- $('editTeams').innerHTML=[0,1].map(i=>`<div class="teamedit"><b>${safe(data.teams[i].name)}</b><label>Nom du coach</label><input id="coach${i}" value="${safe(data.teams[i].coach)}">${players(i).map((p,j)=>`<div class="row"><div><label>${p.starter?'Titulaire':'Remplaçant'} · Numéro</label><input id="num${i}_${j}" value="${safe(p.number)}"></div><div><label>Nom du joueur</label><input id="name${i}_${j}" value="${safe(p.name)}"></div></div>`).join('')}</div>`).join('');
+ $('editTeams').innerHTML=[0,1].map(i=>`<div class="teamedit"><b>${safe(data.teams[i].name)}</b><p class="hint">Effectif : <b>${players(i).length} / 15 joueurs</b></p><button type="button" class="secondary" onclick="addPlayer(${i})" ${players(i).length>=15?'disabled':''}>＋ Ajouter un joueur</button><button type="button" class="secondary" onclick="removeLastPlayer(${i})" ${players(i).length<=4?'disabled':''}>− Retirer le dernier joueur</button><label>Nom du coach</label><input id="coach${i}" value="${safe(data.teams[i].coach)}">${players(i).map((p,j)=>`<div class="row"><div><label>${p.starter?'Titulaire':'Remplaçant'} · Numéro</label><input id="num${i}_${j}" value="${safe(p.number)}"></div><div><label>Nom du joueur</label><input id="name${i}_${j}" value="${safe(p.name)}"></div></div>`).join('')}</div>`).join('');
  $('manualScore0').value=score(0);$('manualScore1').value=score(1);
+ $('kickoffInput').value=localDateTimeValue(data.kickoffAt||DEFAULT_KICKOFF);
  $('duration1').value=data.timer.durations?.[1]??15;$('duration2').value=data.timer.durations?.[2]??15;$('extra1').value=data.timer.extra?.[1]??0;$('extra2').value=data.timer.extra?.[2]??0;
  updateGoalPlayers();updateCardPlayers();updateSubPlayers();
  const cards=[...(data.cards||[])].map((c,index)=>({...c,index})).reverse();
@@ -253,6 +234,14 @@ function renderAdmin(){
  const subs=[...(data.substitutions||[])].map((v,index)=>({...v,index})).reverse();
  $('adminSubs').innerHTML=subs.length?subs.map(v=>`<div class="event"><span>🔄 ${safe(data.teams[v.team]?.name||'Équipe')} · ${safe(playerName(v.team,v.out))} sort, ${safe(playerName(v.team,v.in))} entre · ${eventLabel(v)}</span><button type="button" class="secondary" onclick="editSubstitution(${v.index})">Modifier</button><button type="button" class="secondary" onclick="removeSubstitution(${v.index})">Retirer</button></div>`).join(''):'Aucun remplacement enregistré.';
 }
+window.saveKickoff=async()=>{
+ const value=$('kickoffInput').value;
+ if(!value)return alert('Choisis une date et une heure.');
+ const timestamp=new Date(value).getTime();
+ if(!Number.isFinite(timestamp))return alert('Date ou heure invalide.');
+ try{data.kickoffAt=timestamp;await save();updateCountdown();render();alert('Date et heure du coup d’envoi enregistrées. Le décompte est actualisé pour les visiteurs.');}
+ catch(e){alert(e.message)}
+};
 window.updateGoalPlayers=()=>{const i=+$('goalTeam').value;fill($('scorer'),i);fill($('assist'),i,true)};
 window.updateCardPlayers=()=>fill($('cardPlayer'),+$('cardTeam').value);
 window.updateSubPlayers=()=>{const i=+$('subTeam').value;fill($('playerOut'),i,false,p=>p.active);fill($('playerIn'),i,false,p=>!p.active)};
@@ -279,7 +268,8 @@ onAuthStateChanged(auth,async user=>{
    if(s.exists()){
     const inc=s.data(),d=defaultData();
     data={...d,...inc,
-     teams:(inc.teams||d.teams).map((t,i)=>{const base=d.teams[i],old=t.players||[];return{...base,...t,players:Array.from({length:15},(_,j)=>({...base.players[j],...(old[j]||{}),number:((old[j]?.name||'').trim()===''&&(old[j]?.number===String(j+1)))?'':(old[j]?.number??base.players[j].number)}))}}),
+     kickoffAt:Number(inc.kickoffAt)||d.kickoffAt,
+     teams:(inc.teams||d.teams).map((t,i)=>{const base=d.teams[i],old=Array.isArray(t.players)?t.players:base.players;return{...base,...t,players:old.slice(0,15).map((p,j)=>({...base.players[j],...p,number:((p?.name||'').trim()===''&&(p?.number===String(j+1)))?'':(p?.number??base.players[j]?.number??'')}))}}),
      goals:inc.goals||[],scoreAdjust:Array.isArray(inc.scoreAdjust)?inc.scoreAdjust:[0,0],cards:inc.cards||[],substitutions:inc.substitutions||[],
      timer:{...d.timer,...inc.timer,durations:{...d.timer.durations,...(inc.timer?.durations||{})},extra:{...d.timer.extra,...(inc.timer?.extra||{})}}
     };
@@ -300,6 +290,8 @@ window.pauseTimer=async()=>{try{if(!data.timer.startedAt)return;data.timer.elaps
 window.nextHalf=async()=>{if((data.timer.period||1)!==1)return alert('Tu es déjà à la deuxième mi-temps.');if(!confirm('Terminer la première mi-temps et passer à la deuxième ?'))return;try{data.timer.elapsed=0;data.timer.startedAt=null;data.timer.period=2;data.timer.finished=false;await save();render()}catch(e){alert(e.message)}};
 window.finishMatch=async()=>{if(!confirm('Terminer définitivement le match ?'))return;try{if(data.timer.startedAt)data.timer.elapsed=elapsed();data.timer.startedAt=null;data.timer.finished=true;await save();render()}catch(e){alert(e.message)}};
 window.resetTimer=async()=>{if(!confirm('Remettre le chronomètre à 00:00 et revenir à la première mi-temps ? Le score et les statistiques seront conservés.'))return;try{data.timer.elapsed=0;data.timer.startedAt=null;data.timer.period=1;data.timer.finished=false;await save();render()}catch(e){alert(e.message)}};
+window.addPlayer=async(team)=>{if(!isAdmin)return;if(players(team).length>=15)return alert('Maximum : 15 joueurs par équipe.');const prefix=team===0?'j':'v';const index=players(team).length;data.teams[team].players.push({id:prefix+'extra'+Date.now(),number:'',name:'',starter:false,active:false,appearances:0});renderAdmin();};
+window.removeLastPlayer=async(team)=>{if(!isAdmin)return;const list=players(team);if(list.length<=4)return alert('Une équipe doit garder au moins 4 joueurs pour ce match.');const p=list[list.length-1];const used=(data.goals||[]).some(x=>x.team===team&&(x.scorer===p.id||x.assist===p.id))||(data.cards||[]).some(x=>x.team===team&&x.player===p.id)||(data.substitutions||[]).some(x=>x.team===team&&(x.out===p.id||x.in===p.id));if(used)return alert('Impossible de retirer ce joueur : il apparaît déjà dans les événements ou statistiques du match.');if(!confirm('Retirer le dernier joueur de '+data.teams[team].name+' ?'))return;list.pop();await save();render();};
 window.saveTeams=async()=>{try{for(let i=0;i<2;i++){data.teams[i].coach=$('coach'+i).value.trim();players(i).forEach((p,j)=>{p.number=$('num'+i+'_'+j).value.trim();p.name=$('name'+i+'_'+j).value.trim()})}await save();render();alert('Compositions enregistrées.')}catch(e){alert(e.message)}};
 window.addGoal=async()=>{try{const i=+$('goalTeam').value,id=$('scorer').value;if(!id)return alert('Choisis le buteur.');data.goals.push({team:i,scorer:id,assist:$('assist').value||null,...stamp()});await save();render()}catch(e){alert(e.message)}};
 window.saveManualScore=async()=>{const vals=[Number($('manualScore0').value),Number($('manualScore1').value)];if(vals.some(v=>!Number.isInteger(v)||v<0||v>99))return alert('Entre deux scores entiers entre 0 et 99.');try{data.scoreAdjust=vals.map((v,i)=>v-data.goals.filter(g=>g.team===i).length);await save();render();alert('Scores corrigés et enregistrés.')}catch(e){alert(e.message)}};
@@ -321,6 +313,7 @@ window.makeSubstitution=async()=>{
  }catch(e){alert(e.message)}
 };
 setInterval(async()=>{
+ updateCountdown();
  if(!data.timer.startedAt)return;
  const nowElapsed=elapsed();
  $('clock').textContent=mmss(nowElapsed);
