@@ -8,6 +8,7 @@
 <style>
 :root{--bg:#101820;--panel:#1b2732;--panel2:#243442;--gold:#e8bd62;--blue:#2676d2;--muted:#aebbc7;--line:#3b4a56}
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 .hidden{display:none!important}
 body{margin:0;background:radial-gradient(circle at top,#293744,#101820 55%);color:#fff;font-family:Arial,sans-serif}
 header{text-align:center;padding:22px 12px 17px;border-bottom:2px solid var(--gold);background:#111b24}
@@ -143,7 +144,7 @@ footer{text-align:center;color:#84939f;font-size:11px;padding:18px}
 <details class="panel"><summary>⚽ COMPOSITION DES ÉQUIPES</summary><div class="inside"><h3>Terrain de petits poteaux · 4 contre 4</h3><div class="pitch"><div class="pitch-midline"></div><div class="pitch-box left"></div><div class="pitch-box right"></div><div class="pitchgrid"><div class="pitchside pitch0" id="pitch0"></div><div class="pitchside" id="pitch1"></div></div></div><div id="compositions"></div></div></details>
 <details class="panel"><summary>📋 ÉVÉNEMENTS DU JEU</summary><div class="inside"><p class="muted">Buts, remplacements, cartons et temps additionnel avec la période et la minute.</p><div id="events">Aucun événement pour le moment.</div></div></details>
 <details class="panel"><summary>📊 STATISTIQUES DES JOUEURS</summary><div class="inside" id="statistics"></div></details>
-<details class="panel"><summary>🔐 ESPACE ADMINISTRATEUR</summary>
+<details id="adminPanel" class="panel" hidden><summary>🔐 ESPACE ADMINISTRATEUR</summary>
 <div class="inside">
   <div id="loginArea">
     <p class="muted">Connexion réservée à l'administrateur.</p>
@@ -199,6 +200,11 @@ const makeTeam=(prefix,name,color)=>({name,color,coach:'À définir',players:Arr
 const defaultData=()=>({teams:[makeTeam('j','JEUNES LEADERS FC','white'),makeTeam('v','JEUNES VAILLANTS FC','blue')],goals:[],scoreAdjust:[0,0],cards:[],substitutions:[],timer:{period:1,elapsed:0,startedAt:null,finished:false,durations:{1:15,2:15},extra:{1:0,2:0}}});
 let data=defaultData(),isAdmin=false,unsubscribe=null,autoStopped=false;
 const $=id=>document.getElementById(id);
+// L'espace administrateur est absent de la page publique. Accès privé : ajouter #admin à l'URL.
+const adminPanel=$('adminPanel');
+const updateAdminVisibility=()=>{adminPanel.hidden=location.hash!=='#admin';if(!adminPanel.hidden)adminPanel.open=true;};
+updateAdminVisibility();
+window.addEventListener('hashchange',updateAdminVisibility);
 const safe=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const players=i=>data.teams[i].players||[];
 const findPlayer=(i,id)=>players(i).find(p=>p.id===id);
